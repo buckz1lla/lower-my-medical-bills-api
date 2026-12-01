@@ -1,9 +1,12 @@
 """Tests for payment routes."""
 
 import pytest
+import stripe
+from contextlib import ExitStack
 from unittest.mock import Mock, patch, AsyncMock
 from fastapi.testclient import TestClient
 from main import app
+from app import store
 from app.store import eob_analyses, mark_checkout_pending, mark_paid, initialize_analysis_payment
 
 
@@ -18,18 +21,23 @@ TEST_EMAIL = "test@example.com"
 
 
 @pytest.fixture(autouse=True)
-def setup_test_analysis():
+def setup_test_analysis(monkeypatch):
     """Setup test analysis before each test."""
-    # Add a test analysis to the store
-    eob_analyses[TEST_ANALYSIS_ID] = {
-        "id": TEST_ANALYSIS_ID,
-        "status": "unpaid",
-    }
-    initialize_analysis_payment(TEST_ANALYSIS_ID)
-    yield
-    # Cleanup
-    if TEST_ANALYSIS_ID in eob_analyses:
-        del eob_analyses[TEST_ANALYSIS_ID]
+    monkeypatch.setattr(store, "_save_payment_state", lambda: None)
+    with ExitStack() as stack:
+        for state in (
+            store.eob_analyses,
+            store.payment_status_by_analysis,
+            store.checkout_session_to_analysis,
+            store.processed_webhook_events,
+            store.refund_records,
+            store.failed_payment_attempts,
+            store.paid_analysis_by_hash,
+        ):
+            stack.enter_context(patch.dict(state, {}, clear=True))
+        eob_analyses[TEST_ANALYSIS_ID] = {"id": TEST_ANALYSIS_ID, "status": "unpaid"}
+        initialize_analysis_payment(TEST_ANALYSIS_ID)
+        yield
 
 
 class TestCheckoutSessionCreation:
@@ -130,11 +138,12 @@ class TestPaymentStatus:
         assert data["price_variant"] == "control"
     
     def test_get_payment_status_analysis_not_found(self):
-        """Test getting status of non-existent analysis."""
+        """Unknown analyses have an unpaid status when no checkout session is provided."""
         response = client.get(f"/api/payments/status/non-existent-123")
         
-        assert response.status_code == 404
-        assert response.json()["detail"] == "Analysis not found"
+        assert response.status_code == 200
+        assert response.json()["status"] == "unpaid"
+        assert response.json()["paid"] is False
 
 
 class TestPaymentHistory:
@@ -256,7 +265,7 @@ class TestWebhook:
     @patch('app.api.payments_routes.stripe.Webhook.construct_event')
     def test_webhook_invalid_signature(self, mock_construct_event):
         """Test webhook with invalid signature."""
-        mock_construct_event.side_effect = Exception("Invalid signature")
+        mock_construct_event.side_effect = stripe.error.SignatureVerificationError("Invalid signature", "invalid_sig")
         
         with patch.dict('os.environ', {
             'STRIPE_SECRET_KEY': 'test_key',

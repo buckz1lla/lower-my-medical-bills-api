@@ -1019,23 +1019,21 @@ def _rule_oon_referred_ancillary(claims: List[schemas.ClaimGroup]) -> List[schem
                 severity="high",
                 estimated_savings=round(claim.total_patient_responsibility * 0.65, 2),
                 description=(
-                    f"Out-of-network charge for referred service at {claim.facility_name or claim.provider_name} "
-                    f"— patient likely had no practical choice of provider."
+                    f"Out-of-network charge for an ancillary service at {claim.facility_name or claim.provider_name}. "
+                    "Review the circumstances of the referral and your plan's network rules."
                 ),
                 recommended_action=(
-                    "Call your insurer and request an in-network exception for referred/ancillary services. "
-                    "State that (1) the service was ordered by your treating provider, not self-selected; "
-                    "(2) you had no reasonable opportunity to choose an in-network alternative; and "
-                    "(3) you were unaware the provider had left the network. Ask them to reprocess "
-                    "the claim at in-network cost-sharing rates."
+                    "Ask your insurer whether an in-network exception or surprise billing protection "
+                    "may apply. Explain the circumstances of the service accurately and ask what "
+                    "documentation is needed for review."
                 ),
                 difficulty_level="medium",
                 time_estimate_days=45,
                 confidence_score=score,
                 confidence_level=_confidence_level(score),
                 flag_reason=(
-                    "Out-of-network ancillary or referred service — patient had limited or no ability "
-                    "to select an in-network provider. Insurers frequently grant exceptions for these."
+                    "The EOB indicates an out-of-network ancillary service. The referral, provider "
+                    "choice, and applicable protections need verification."
                 ),
                 verification_steps=[
                     "Call the member services number on your insurance card and ask for an 'in-network exception' "
@@ -1045,11 +1043,10 @@ def _rule_oon_referred_ancillary(claims: List[schemas.ClaimGroup]) -> List[schem
                     "may not have had any reasonable way to know.",
                     "Ask your ordering provider (the doctor who referred you) to write a brief letter "
                     "confirming they directed you to this facility — this strengthens the exception request.",
-                    "If your insurer denies the exception, request a formal internal appeal. Cite that "
-                    "you had no meaningful ability to choose an in-network provider for an ordered service.",
-                    "If the appeal is denied, file a complaint with your state insurance commissioner. "
-                    "Many states require insurers to hold patients harmless for inadvertent OON use "
-                    "of referred ancillary services.",
+                    "If your insurer denies the exception, ask about your appeal options and deadlines. "
+                    "Describe your circumstances accurately and provide supporting records.",
+                    "Ask your state insurance department or plan administrator about other available "
+                    "complaint and review options.",
                     "For future visits, call your insurer's provider directory line before any lab, "
                     "imaging, or ancillary service to verify the facility is still in-network — "
                     "network contracts change frequently.",

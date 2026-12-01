@@ -1,9 +1,31 @@
 import unittest
+from datetime import date
 
+from app.schemas import ClaimGroup, LineItem
 from app.services.eob_analyzer import _infer_network_status_from_text, _parse_csv_claims, _parse_text_claim
+from app.services.rule_engine import _rule_oon_referred_ancillary
 
 
 class NetworkInferenceTests(unittest.TestCase):
+    def test_ancillary_guidance_does_not_assume_referral_or_notice(self):
+        line = LineItem(
+            provider_name="Example Lab", service_description="laboratory services",
+            billed_amount=403, allowed_amount=200, patient_responsibility=403,
+            insurance_paid=0, status="paid",
+        )
+        claim = ClaimGroup(
+            claim_id="synthetic", visit_date=date(2026, 1, 1), provider_name="Example Lab",
+            line_items=[line], network_status="out_of_network", network_confidence="high",
+            total_billed=403, total_allowed=200, total_paid_by_insurance=0,
+            total_patient_responsibility=403,
+        )
+        opportunities = _rule_oon_referred_ancillary([claim])
+        self.assertEqual(len(opportunities), 1)
+        opportunity = opportunities[0]
+        self.assertIn("whether", opportunity.recommended_action.lower())
+        self.assertNotIn("state that", opportunity.recommended_action.lower())
+        self.assertNotIn("frequently grant", opportunity.flag_reason.lower())
+
     def test_infer_out_of_network_from_text(self):
         status, confidence, evidence, missing = _infer_network_status_from_text(
             "Provider: XYZ\nStatus: Out-of-Network\nAmount you owe $500.00"
