@@ -11,16 +11,8 @@ with open(_DATA_PATH, "r", encoding="utf-8") as f:
 
 _BY_CPT: dict[str, dict] = {row["cpt"]: row for row in _CMS_RATES}
 
-# --- Verdict thresholds (billed / medicare_rate) ---
-# Commercial payers typically reimburse 1.2–2.0x Medicare.
-# Providers bill at chargemaster rates which are often 2–5x+.
-_THRESHOLDS = [
-    (1.5,  "typical",   "Within the typical range for commercially billed procedures."),
-    (2.5,  "moderate",  "Somewhat above the Medicare benchmark — may still fall within commercial insurer norms."),
-    (4.0,  "high",      "Well above the Medicare rate. Worth verifying with your insurer and asking for an itemized bill."),
-    (float("inf"), "very_high", "Significantly above the Medicare rate — a strong candidate for negotiation, appeal, or billing error review."),
-]
-
+# Amounts come from the CMS Physician Fee Schedule Relative Value File.
+_SOURCE = "CMS Physician Fee Schedule Relative Value File, RVU26D (October 2026 release)"
 
 def _tokenize(text: str) -> set[str]:
     return set(re.findall(r"[a-z0-9]+", text.lower()))
@@ -50,10 +42,12 @@ def check_fair_price(
     procedure_query: Optional[str] = None,
 ) -> dict:
     """
-    Compare a billed amount against the CMS Medicare benchmark.
+    Compare a billed amount with the national Medicare payment amount.
 
     Provide either `cpt_code` (exact lookup) or `procedure_query` (best-match).
-    Returns a verdict dict, or raises ValueError if no procedure can be found.
+    Returns the amounts and a plain ratio, or raises ValueError if no procedure
+    can be found. It deliberately returns no verdict: a Medicare amount alone
+    cannot show whether a bill is correct.
     """
     if billed_amount <= 0:
         raise ValueError("billed_amount must be greater than zero.")
@@ -75,19 +69,6 @@ def check_fair_price(
     medicare_rate = procedure["medicare_rate"]
     ratio = round(billed_amount / medicare_rate, 2)
 
-    # Determine verdict
-    verdict_key = "very_high"
-    verdict_note = ""
-    for threshold, key, note in _THRESHOLDS:
-        if ratio <= threshold:
-            verdict_key = key
-            verdict_note = note
-            break
-
-    # Typical commercial range: 1.2–2.0x Medicare
-    typical_low = round(medicare_rate * 1.2, 2)
-    typical_high = round(medicare_rate * 2.0, 2)
-
     return {
         "cpt_code": procedure["cpt"],
         "procedure_name": procedure["description"],
@@ -95,13 +76,13 @@ def check_fair_price(
         "medicare_rate": medicare_rate,
         "billed_amount": round(billed_amount, 2),
         "ratio": ratio,
-        "verdict": verdict_key,
-        "verdict_note": verdict_note,
-        "typical_commercial_low": typical_low,
-        "typical_commercial_high": typical_high,
+        "non_facility_rate": procedure.get("non_facility_rate"),
+        "facility_rate": procedure.get("facility_rate"),
+        "source": _SOURCE,
         "disclaimer": (
-            "Medicare rates are a public benchmark published by CMS. "
-            "Actual allowed amounts vary by insurer, plan type, and geographic region. "
-            "This tool does not constitute legal or financial advice."
+            "National Medicare payment amounts before geographic adjustment. They are what Medicare "
+            "pays the doctor or other professional and do not include a hospital or surgery center's "
+            "facility charge. Private insurers and self-pay patients are not charged Medicare rates, "
+            "so a higher bill is not proof of an error."
         ),
     }
