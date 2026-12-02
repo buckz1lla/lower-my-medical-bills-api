@@ -86,7 +86,7 @@ CARC_CODE_LIBRARY = {
         "category": "appeal",
     },
     "CO-45": {
-        "explanation": "Contractual adjustment — provider's billed charge exceeds the contracted fee schedule amount. This is a normal insurance adjustment, not a billing error. You are NOT responsible for this write-off amount.",
+        "explanation": "Contractual adjustment — provider's billed charge exceeds the contracted fee schedule amount. This is a normal insurance adjustment, not a billing error. With group code CO you are generally not responsible for this write-off amount.",
         "action": "No action needed for the CO-45 write-off itself. Verify your EOB shows you owe only your stated patient responsibility (deductible, coinsurance, or copay), not the full billed amount. Contact insurer if you receive a bill for the written-off portion.",
         "success_probability": 0.0,
         "difficulty_level": "easy",
@@ -95,26 +95,26 @@ CARC_CODE_LIBRARY = {
         "category": "informational",
     },
     "CO-50": {
-        "explanation": "Non-covered service. This procedure is not a covered benefit under your current plan.",
-        "action": "Pull your plan's Summary of Benefits and Coverage (SBC) and locate the exclusion that applies. If the exclusion does not clearly apply, file an appeal citing medical necessity and plan ambiguity. Ask your provider if an alternative covered procedure achieves the same clinical outcome.",
+        "explanation": "Not covered because the insurer did not consider the service medically necessary.",
+        "action": "Ask the insurer in writing for the clinical criteria and the reason it relied on. Ask your treating physician for a letter of medical necessity with the supporting records, and file an appeal by the deadline in your denial notice. Ask about expedited review if the care is urgent.",
         "success_probability": 0.30,
         "difficulty_level": "hard",
         "time_estimate_days": 45,
         "severity": "high",
         "category": "appeal",
     },
-    "CO-55": {
-        "explanation": "Claim denied due to a pre-existing condition exclusion. Your plan determined this condition existed before your coverage effective date and is subject to an exclusion period.",
-        "action": "Important: Pre-existing condition exclusions are prohibited for most ACA-compliant plans (marketplace and employer group plans since 2014). If your plan is ACA-compliant, file an immediate appeal citing ACA Section 2704. If your plan is grandfathered or a short-term limited-duration plan, review the exclusion period in your plan documents and verify it has not yet elapsed. Request the specific exclusion clause in writing.",
+    "CO-51": {
+        "explanation": "Not covered because the insurer treated this as a pre-existing condition.",
+        "action": "HealthCare.gov says no insurance plan can refuse to pay for essential health benefits for a condition you had before your coverage started; the exception is grandfathered plans. Ask the insurer in writing which plan provision it relied on and whether your plan is grandfathered. If it is not, appeal by the deadline in your denial notice.",
         "success_probability": 0.65,
         "difficulty_level": "medium",
         "time_estimate_days": 30,
         "severity": "high",
         "category": "appeal",
     },
-    "CO-58": {
+    "CO-55": {
         "explanation": "Claim denied because the treatment or procedure was deemed experimental or investigational by your insurer. The insurer considers this service to lack sufficient clinical evidence for the indicated use.",
-        "action": "Request the specific clinical policy and coverage determination criteria your insurer applied. Obtain a detailed letter of medical necessity from your physician that includes peer-reviewed clinical literature supporting the treatment for your diagnosis. Many experimental denials are successfully overturned with physician attestation and published evidence. Request an independent external medical review if your internal appeal is denied.",
+        "action": "Request the specific clinical policy and coverage determination criteria your insurer applied. Obtain a detailed letter of medical necessity from your physician that includes peer-reviewed clinical literature supporting the treatment for your diagnosis. Request an independent external medical review if your internal appeal is denied.",
         "success_probability": 0.45,
         "difficulty_level": "hard",
         "time_estimate_days": 45,
@@ -158,13 +158,13 @@ CARC_CODE_LIBRARY = {
         "category": "appeal",
     },
     "CO-167": {
-        "explanation": "Diagnosis is inconsistent with the patient's age or sex for the billed procedure. This is typically a coding or demographic data entry error.",
-        "action": "Request your provider verify patient demographics (date of birth, sex) on file with the insurer, correct any error, and resubmit. This is almost always a quick administrative fix.",
-        "success_probability": 0.75,
-        "difficulty_level": "easy",
-        "time_estimate_days": 14,
-        "severity": "medium",
-        "category": "billing_error",
+        "explanation": "The diagnosis on the claim is not covered under your plan, in the insurer's view.",
+        "action": "Ask your provider whether the diagnosis code on the claim accurately reflects your condition, and to submit a corrected claim if it does not. If the coding is right, request the plan language the insurer relied on in writing and file an appeal by the deadline in your denial notice.",
+        "success_probability": 0.28,
+        "difficulty_level": "hard",
+        "time_estimate_days": 45,
+        "severity": "high",
+        "category": "appeal",
     },
     "PR-1": {
         "explanation": "Deductible amount applied. You owe this amount toward your annual deductible before insurance pays.",
@@ -194,22 +194,22 @@ CARC_CODE_LIBRARY = {
         "category": "appeal",
     },
     "OA-23": {
-        "explanation": "Payment adjusted due to a payer/plan payment policy not elsewhere classified.",
-        "action": "Request the specific payment policy that triggered this adjustment in writing. If the policy was applied incorrectly or does not clearly apply to your service, file a formal grievance citing incorrect policy application.",
-        "success_probability": 0.50,
-        "difficulty_level": "medium",
-        "time_estimate_days": 30,
-        "severity": "medium",
-        "category": "appeal",
+        "explanation": "Adjusted for what a prior payer already paid or adjusted on this claim. This appears when more than one insurer is involved.",
+        "action": "Compare the primary and secondary EOBs side by side. If the secondary payment looks too low, ask the secondary insurer to confirm it received the primary insurer's payment details.",
+        "success_probability": 0.0,
+        "difficulty_level": "easy",
+        "time_estimate_days": 0,
+        "severity": "low",
+        "category": "informational",
     },
     "OA-109": {
-        "explanation": "Claim or service denied. Administrative denial without a more specific reason code.",
-        "action": "Request the full denial notice with the specific reason. Do not accept 'denied' without a reason code — you have the right to a detailed explanation. File an appeal citing the lack of specific reason and requesting reconsideration.",
-        "success_probability": 0.55,
+        "explanation": "Claim not covered by this payer or contractor. The claim may have been filed to the wrong insurer, or your coverage was not active on the date of service.",
+        "action": "Verify coverage dates and confirm the correct insurance carrier for this service date. If filed to the wrong payer in error, request the provider refile to the correct insurer. Contact your employer HR or insurance broker if coverage dates are disputed.",
+        "success_probability": 0.45,
         "difficulty_level": "medium",
-        "time_estimate_days": 30,
+        "time_estimate_days": 21,
         "severity": "high",
-        "category": "appeal",
+        "category": "billing_error",
     },
     "PI-15": {
         "explanation": "Payment adjusted because the submitted authorization number is missing, invalid, or does not apply.",
@@ -220,7 +220,7 @@ CARC_CODE_LIBRARY = {
         "severity": "high",
         "category": "billing_error",
     },
-    "CO-57": {
+    "CO-288": {
         "explanation": "A required referral or authorization for this service was not obtained before the service was provided. Common for specialist visits under HMO and POS plans that require a primary care referral.",
         "action": "Verify whether your plan requires a PCP referral for this specialist or service type. If a referral was issued but not submitted with the claim, ask your PCP and the specialist's billing office to coordinate. If urgency prevented a referral, file an appeal documenting the medical necessity and requesting retroactive authorization.",
         "success_probability": 0.42,
@@ -230,8 +230,8 @@ CARC_CODE_LIBRARY = {
         "category": "appeal",
     },
     "CO-151": {
-        "explanation": "Payment adjusted because the insurer determined the submitted documentation does not support this level of service, length of stay, or care setting. This is a medical necessity or level-of-care denial.",
-        "action": "Request your provider submit a detailed letter of medical necessity from the attending physician that documents clinical findings, diagnosis severity, and the rationale for the billed service level. Ask the provider to include specific ICD-10 severity indicators and relevant clinical guidelines. File a formal appeal if the denial is upheld.",
+        "explanation": "Payment adjusted because the insurer decided the submitted records do not support this many services or this frequency of services.",
+        "action": "Ask your provider to confirm the number of services billed matches what was provided, and to submit records documenting why each service was needed at this frequency. If any were billed in error, request a corrected claim. File a formal appeal if the denial is upheld.",
         "success_probability": 0.52,
         "difficulty_level": "hard",
         "time_estimate_days": 45,
@@ -1300,20 +1300,20 @@ def _rule_systemic_prior_auth(claims: List[schemas.ClaimGroup]) -> List[schemas.
     """
     Systemic prior-authorization failure cross-claim detection.
 
-    When CO-197 (prior auth missing) or CO-57 (referral absent) appears on
+    When CO-197 (prior auth missing) or CO-288 (referral absent) appears on
     2 or more *distinct* claims — especially from the same or related providers —
     it signals a recurring failure in the provider's pre-authorization workflow,
     not a one-off patient error.  The actionable recommendation shifts from
     "appeal this denial" to "engage the provider billing department to correct
     their authorization process," which has a materially higher resolution rate.
 
-    Single-claim CO-197/CO-57 is already handled by _rule_reason_code_analysis.
+    Single-claim CO-197/CO-288 is already handled by _rule_reason_code_analysis.
     """
     opportunities: List[schemas.SavingsOpportunity] = []
 
-    prior_auth_codes = {"CO-197", "CO-57"}
+    prior_auth_codes = {"CO-197", "CO-288"}
 
-    # Collect claims that have at least one CO-197 or CO-57 line item
+    # Collect claims that have at least one CO-197 or CO-288 line item
     affected_claims = [
         claim for claim in claims
         if any(
@@ -1343,17 +1343,17 @@ def _rule_systemic_prior_auth(claims: List[schemas.ClaimGroup]) -> List[schemas.
         for item in claim.line_items
         if _normalize_carc_code(item.reason_code or "") == "CO-197"
     )
-    co57_count = sum(
+    co288_count = sum(
         1 for claim in affected_claims
         for item in claim.line_items
-        if _normalize_carc_code(item.reason_code or "") == "CO-57"
+        if _normalize_carc_code(item.reason_code or "") == "CO-288"
     )
 
-    if co197_count >= co57_count:
+    if co197_count >= co288_count:
         primary_code = "CO-197"
         primary_label = "prior authorization missing"
     else:
-        primary_code = "CO-57"
+        primary_code = "CO-288"
         primary_label = "referral absent"
 
     total_at_risk = sum(
@@ -1418,7 +1418,7 @@ def _rule_systemic_prior_auth(claims: List[schemas.ClaimGroup]) -> List[schemas.
             ],
             evidence=[
                 f"{primary_code} ({primary_label}) found on claims: {', '.join(affected_ids)}",
-                f"CO-197 occurrences: {co197_count} | CO-57 occurrences: {co57_count}",
+                f"CO-197 occurrences: {co197_count} | CO-288 occurrences: {co288_count}",
                 f"Total patient responsibility at risk: {_fmt_usd(total_at_risk)}",
                 provider_note,
             ],

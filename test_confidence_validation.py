@@ -523,7 +523,7 @@ TEST_CASES: List[Dict[str, Any]] = [
         "notes": "Single CO-22 claim — reason_code_analysis fires (correct) but coordination_of_benefits cross-claim rule must NOT fire.",
     },
     # ------------------------------------------------------------------
-    # New CARC codes (CO-57, CO-151, CO-170, CO-197, CO-252) — phase 2
+    # New CARC codes (CO-288, CO-151, CO-170, CO-197, CO-252) — phase 2
     # ------------------------------------------------------------------
     {
         "name": "CARC CO-197 — prior authorization missing",
@@ -578,7 +578,7 @@ TEST_CASES: List[Dict[str, Any]] = [
         "notes": "CO-252 documentation request — reason_code_analysis should fire with type=billing_error.",
     },
     {
-        "name": "CARC CO-151 — level of service not supported",
+        "name": "CARC CO-151 — frequency of services not supported",
         "expected_flag": True,
         "claims": [
             make_claim(
@@ -601,7 +601,7 @@ TEST_CASES: List[Dict[str, Any]] = [
                 ],
             )
         ],
-        "notes": "CO-151 level-of-care denial — reason_code_analysis should fire with type=appeal.",
+        "notes": "CO-151 frequency-of-services denial — reason_code_analysis should fire with type=appeal.",
     },
     {
         "name": "CARC CO-170 — provider type not covered",
@@ -630,7 +630,7 @@ TEST_CASES: List[Dict[str, Any]] = [
         "notes": "CO-170 provider type not covered — reason_code_analysis should fire with type=billing_error.",
     },
     {
-        "name": "CARC CO-57 — referral absent or not obtained",
+        "name": "CARC CO-288 — referral absent or not obtained",
         "expected_flag": True,
         "claims": [
             make_claim(
@@ -648,12 +648,12 @@ TEST_CASES: List[Dict[str, Any]] = [
                         patient_responsibility=160.0,
                         insurance_paid=0.0,
                         status="denied",
-                        reason_code="CO-57",
+                        reason_code="CO-288",
                     )
                 ],
             )
         ],
-        "notes": "CO-57 referral absent denial — reason_code_analysis should fire with type=appeal.",
+        "notes": "CO-288 referral absent denial — reason_code_analysis should fire with type=appeal.",
     },
     # ------------------------------------------------------------------
     # CCI pair expansion — new specialties (phase 2)
