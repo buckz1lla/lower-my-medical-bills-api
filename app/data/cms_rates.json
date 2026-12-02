@@ -1,81 +1,490 @@
 [
-  {"cpt": "99202", "description": "Office Visit - New Patient, Straightforward", "category": "Office Visit", "medicare_rate": 92.45},
-  {"cpt": "99203", "description": "Office Visit - New Patient, Low Complexity", "category": "Office Visit", "medicare_rate": 133.86},
-  {"cpt": "99204", "description": "Office Visit - New Patient, Moderate Complexity", "category": "Office Visit", "medicare_rate": 204.16},
-  {"cpt": "99205", "description": "Office Visit - New Patient, High Complexity", "category": "Office Visit", "medicare_rate": 261.88},
-  {"cpt": "99211", "description": "Office Visit - Established Patient, Minimal", "category": "Office Visit", "medicare_rate": 24.22},
-  {"cpt": "99212", "description": "Office Visit - Established Patient, Straightforward", "category": "Office Visit", "medicare_rate": 57.52},
-  {"cpt": "99213", "description": "Office Visit - Established Patient, Low Complexity", "category": "Office Visit", "medicare_rate": 96.93},
-  {"cpt": "99214", "description": "Office Visit - Established Patient, Moderate Complexity", "category": "Office Visit", "medicare_rate": 147.27},
-  {"cpt": "99215", "description": "Office Visit - Established Patient, High Complexity", "category": "Office Visit", "medicare_rate": 207.57},
-  {"cpt": "99281", "description": "Emergency Room Visit, Minor", "category": "Emergency Room", "medicare_rate": 22.09},
-  {"cpt": "99282", "description": "Emergency Room Visit, Low Complexity", "category": "Emergency Room", "medicare_rate": 58.91},
-  {"cpt": "99283", "description": "Emergency Room Visit, Moderate Complexity", "category": "Emergency Room", "medicare_rate": 124.75},
-  {"cpt": "99284", "description": "Emergency Room Visit, Moderately High Complexity", "category": "Emergency Room", "medicare_rate": 221.48},
-  {"cpt": "99285", "description": "Emergency Room Visit, High Complexity", "category": "Emergency Room", "medicare_rate": 348.14},
-  {"cpt": "99385", "description": "Annual Physical - New Patient, Age 18-39", "category": "Preventive Care", "medicare_rate": 175.97},
-  {"cpt": "99386", "description": "Annual Physical - New Patient, Age 40-64", "category": "Preventive Care", "medicare_rate": 207.57},
-  {"cpt": "99395", "description": "Annual Physical - Established Patient, Age 18-39", "category": "Preventive Care", "medicare_rate": 172.19},
-  {"cpt": "99396", "description": "Annual Physical - Established Patient, Age 40-64", "category": "Preventive Care", "medicare_rate": 192.10},
-  {"cpt": "99221", "description": "Initial Hospital Care, Low Complexity", "category": "Hospital Care", "medicare_rate": 130.03},
-  {"cpt": "99222", "description": "Initial Hospital Care, Moderate Complexity", "category": "Hospital Care", "medicare_rate": 186.88},
-  {"cpt": "99223", "description": "Initial Hospital Care, High Complexity", "category": "Hospital Care", "medicare_rate": 254.43},
-  {"cpt": "99232", "description": "Subsequent Hospital Care, Moderate Complexity", "category": "Hospital Care", "medicare_rate": 80.18},
-  {"cpt": "99233", "description": "Subsequent Hospital Care, High Complexity", "category": "Hospital Care", "medicare_rate": 116.43},
-  {"cpt": "99238", "description": "Hospital Discharge, 30 Minutes or Less", "category": "Hospital Care", "medicare_rate": 83.95},
-  {"cpt": "99239", "description": "Hospital Discharge, More Than 30 Minutes", "category": "Hospital Care", "medicare_rate": 124.75},
-  {"cpt": "99291", "description": "Critical Care, First 30-74 Minutes", "category": "Critical Care", "medicare_rate": 243.73},
-  {"cpt": "85025", "description": "Complete Blood Count (CBC) with Differential", "category": "Lab", "medicare_rate": 10.71},
-  {"cpt": "85027", "description": "Complete Blood Count (CBC) without Differential", "category": "Lab", "medicare_rate": 9.72},
-  {"cpt": "80053", "description": "Comprehensive Metabolic Panel (CMP)", "category": "Lab", "medicare_rate": 14.22},
-  {"cpt": "80048", "description": "Basic Metabolic Panel (BMP)", "category": "Lab", "medicare_rate": 11.86},
-  {"cpt": "80061", "description": "Lipid Panel (Cholesterol)", "category": "Lab", "medicare_rate": 19.89},
-  {"cpt": "83036", "description": "Hemoglobin A1c (HbA1c)", "category": "Lab", "medicare_rate": 12.26},
-  {"cpt": "84443", "description": "Thyroid Stimulating Hormone (TSH)", "category": "Lab", "medicare_rate": 18.74},
-  {"cpt": "84153", "description": "Prostate Specific Antigen (PSA)", "category": "Lab", "medicare_rate": 24.31},
-  {"cpt": "82947", "description": "Blood Glucose Test", "category": "Lab", "medicare_rate": 6.27},
-  {"cpt": "82565", "description": "Creatinine Blood Test", "category": "Lab", "medicare_rate": 7.95},
-  {"cpt": "84460", "description": "ALT Liver Enzyme Test", "category": "Lab", "medicare_rate": 7.95},
-  {"cpt": "84450", "description": "AST Liver Enzyme Test", "category": "Lab", "medicare_rate": 7.95},
-  {"cpt": "36415", "description": "Routine Blood Draw (Venipuncture)", "category": "Lab", "medicare_rate": 3.83},
-  {"cpt": "90471", "description": "Immunization Administration, First Injection", "category": "Vaccine", "medicare_rate": 29.44},
-  {"cpt": "71046", "description": "Chest X-Ray, 2 Views", "category": "Imaging", "medicare_rate": 41.53},
-  {"cpt": "73030", "description": "Shoulder X-Ray, Minimum 2 Views", "category": "Imaging", "medicare_rate": 44.55},
-  {"cpt": "73562", "description": "Knee X-Ray, 3 Views", "category": "Imaging", "medicare_rate": 45.78},
-  {"cpt": "73100", "description": "Wrist X-Ray, 2 Views", "category": "Imaging", "medicare_rate": 37.76},
-  {"cpt": "73630", "description": "Foot X-Ray, AP and Lateral", "category": "Imaging", "medicare_rate": 39.24},
-  {"cpt": "70450", "description": "CT Scan - Head/Brain without Contrast", "category": "Imaging", "medicare_rate": 167.27},
-  {"cpt": "70553", "description": "MRI Brain with and without Contrast", "category": "Imaging", "medicare_rate": 369.85},
-  {"cpt": "71250", "description": "CT Scan - Chest without Contrast", "category": "Imaging", "medicare_rate": 219.47},
-  {"cpt": "74177", "description": "CT Scan - Abdomen with Contrast", "category": "Imaging", "medicare_rate": 238.65},
-  {"cpt": "74178", "description": "CT Scan - Abdomen and Pelvis with Contrast", "category": "Imaging", "medicare_rate": 287.43},
-  {"cpt": "72141", "description": "MRI Cervical Spine without Contrast", "category": "Imaging", "medicare_rate": 308.74},
-  {"cpt": "72148", "description": "MRI Lumbar Spine without Contrast", "category": "Imaging", "medicare_rate": 310.45},
-  {"cpt": "73221", "description": "MRI Shoulder/Upper Extremity Joint without Contrast", "category": "Imaging", "medicare_rate": 295.32},
-  {"cpt": "73721", "description": "MRI Knee/Lower Extremity Joint without Contrast", "category": "Imaging", "medicare_rate": 295.32},
-  {"cpt": "76700", "description": "Ultrasound Abdomen Complete", "category": "Imaging", "medicare_rate": 89.43},
-  {"cpt": "93306", "description": "Echocardiogram with Doppler (Complete)", "category": "Cardiology", "medicare_rate": 309.87},
-  {"cpt": "93000", "description": "Electrocardiogram (EKG/ECG), Routine", "category": "Cardiology", "medicare_rate": 18.74},
-  {"cpt": "93016", "description": "Cardiovascular Stress Test", "category": "Cardiology", "medicare_rate": 24.22},
-  {"cpt": "93458", "description": "Cardiac Catheterization", "category": "Cardiology", "medicare_rate": 799.85},
-  {"cpt": "90791", "description": "Psychiatric Diagnostic Evaluation", "category": "Mental Health", "medicare_rate": 161.75},
-  {"cpt": "90832", "description": "Psychotherapy, 30 Minutes", "category": "Mental Health", "medicare_rate": 59.25},
-  {"cpt": "90834", "description": "Psychotherapy, 45 Minutes", "category": "Mental Health", "medicare_rate": 82.11},
-  {"cpt": "90837", "description": "Psychotherapy, 60 Minutes", "category": "Mental Health", "medicare_rate": 109.47},
-  {"cpt": "90853", "description": "Group Psychotherapy", "category": "Mental Health", "medicare_rate": 25.20},
-  {"cpt": "97110", "description": "Physical Therapy - Therapeutic Exercise", "category": "Physical Therapy", "medicare_rate": 32.81},
-  {"cpt": "97140", "description": "Physical Therapy - Manual Therapy", "category": "Physical Therapy", "medicare_rate": 33.22},
-  {"cpt": "97530", "description": "Physical Therapy - Therapeutic Activities", "category": "Physical Therapy", "medicare_rate": 33.22},
-  {"cpt": "97010", "description": "Physical Therapy - Hot/Cold Packs", "category": "Physical Therapy", "medicare_rate": 6.98},
-  {"cpt": "10060", "description": "Incision and Drainage of Abscess", "category": "Minor Procedure", "medicare_rate": 77.45},
-  {"cpt": "12001", "description": "Simple Laceration Repair, 2.5 cm or Less", "category": "Minor Procedure", "medicare_rate": 94.22},
-  {"cpt": "12002", "description": "Simple Laceration Repair, 2.6-7.5 cm", "category": "Minor Procedure", "medicare_rate": 101.56},
-  {"cpt": "43239", "description": "Upper GI Endoscopy with Biopsy", "category": "Procedure", "medicare_rate": 264.87},
-  {"cpt": "45378", "description": "Diagnostic Colonoscopy", "category": "Procedure", "medicare_rate": 228.45},
-  {"cpt": "45380", "description": "Colonoscopy with Biopsy", "category": "Procedure", "medicare_rate": 287.43},
-  {"cpt": "45385", "description": "Colonoscopy with Polypectomy", "category": "Procedure", "medicare_rate": 354.25},
-  {"cpt": "47562", "description": "Laparoscopic Cholecystectomy (Gallbladder Removal)", "category": "Surgery", "medicare_rate": 649.87},
-  {"cpt": "27447", "description": "Total Knee Replacement (Arthroplasty)", "category": "Surgery", "medicare_rate": 1318.45},
-  {"cpt": "27130", "description": "Total Hip Replacement (Arthroplasty)", "category": "Surgery", "medicare_rate": 1443.22},
-  {"cpt": "29881", "description": "Knee Arthroscopy with Meniscectomy", "category": "Surgery", "medicare_rate": 564.32}
+  {
+    "cpt": "99202",
+    "description": "Office Visit - New Patient, Straightforward",
+    "category": "Office Visit",
+    "medicare_rate": 75.15,
+    "non_facility_rate": 75.15,
+    "facility_rate": 41.08
+  },
+  {
+    "cpt": "99203",
+    "description": "Office Visit - New Patient, Low Complexity",
+    "category": "Office Visit",
+    "medicare_rate": 117.57,
+    "non_facility_rate": 117.57,
+    "facility_rate": 71.48
+  },
+  {
+    "cpt": "99204",
+    "description": "Office Visit - New Patient, Moderate Complexity",
+    "category": "Office Visit",
+    "medicare_rate": 177.36,
+    "non_facility_rate": 177.36,
+    "facility_rate": 116.9
+  },
+  {
+    "cpt": "99205",
+    "description": "Office Visit - New Patient, High Complexity",
+    "category": "Office Visit",
+    "medicare_rate": 236.81,
+    "non_facility_rate": 236.81,
+    "facility_rate": 160.32
+  },
+  {
+    "cpt": "99211",
+    "description": "Office Visit - Established Patient, Minimal",
+    "category": "Office Visit",
+    "medicare_rate": 24.38,
+    "non_facility_rate": 24.38,
+    "facility_rate": 7.68
+  },
+  {
+    "cpt": "99212",
+    "description": "Office Visit - Established Patient, Straightforward",
+    "category": "Office Visit",
+    "medicare_rate": 59.45,
+    "non_facility_rate": 59.45,
+    "facility_rate": 31.06
+  },
+  {
+    "cpt": "99213",
+    "description": "Office Visit - Established Patient, Low Complexity",
+    "category": "Office Visit",
+    "medicare_rate": 95.19,
+    "non_facility_rate": 95.19,
+    "facility_rate": 57.45
+  },
+  {
+    "cpt": "99214",
+    "description": "Office Visit - Established Patient, Moderate Complexity",
+    "category": "Office Visit",
+    "medicare_rate": 135.61,
+    "non_facility_rate": 135.61,
+    "facility_rate": 84.5
+  },
+  {
+    "cpt": "99215",
+    "description": "Office Visit - Established Patient, High Complexity",
+    "category": "Office Visit",
+    "medicare_rate": 192.39,
+    "non_facility_rate": 192.39,
+    "facility_rate": 125.59
+  },
+  {
+    "cpt": "99281",
+    "description": "Emergency Room Visit, Minimal (may not require a physician)",
+    "category": "Emergency Room",
+    "medicare_rate": 11.02,
+    "non_facility_rate": null,
+    "facility_rate": 11.02
+  },
+  {
+    "cpt": "99282",
+    "description": "Emergency Room Visit, Straightforward",
+    "category": "Emergency Room",
+    "medicare_rate": 40.42,
+    "non_facility_rate": null,
+    "facility_rate": 40.42
+  },
+  {
+    "cpt": "99283",
+    "description": "Emergency Room Visit, Low Complexity",
+    "category": "Emergency Room",
+    "medicare_rate": 69.47,
+    "non_facility_rate": null,
+    "facility_rate": 69.47
+  },
+  {
+    "cpt": "99284",
+    "description": "Emergency Room Visit, Moderate Complexity",
+    "category": "Emergency Room",
+    "medicare_rate": 118.24,
+    "non_facility_rate": null,
+    "facility_rate": 118.24
+  },
+  {
+    "cpt": "99285",
+    "description": "Emergency Room Visit, High Complexity",
+    "category": "Emergency Room",
+    "medicare_rate": 171.35,
+    "non_facility_rate": null,
+    "facility_rate": 171.35
+  },
+  {
+    "cpt": "99221",
+    "description": "Initial Hospital Care, Straightforward or Low Complexity",
+    "category": "Hospital Care",
+    "medicare_rate": 74.48,
+    "non_facility_rate": null,
+    "facility_rate": 74.48
+  },
+  {
+    "cpt": "99222",
+    "description": "Initial Hospital Care, Moderate Complexity",
+    "category": "Hospital Care",
+    "medicare_rate": 116.9,
+    "non_facility_rate": null,
+    "facility_rate": 116.9
+  },
+  {
+    "cpt": "99223",
+    "description": "Initial Hospital Care, High Complexity",
+    "category": "Hospital Care",
+    "medicare_rate": 156.32,
+    "non_facility_rate": null,
+    "facility_rate": 156.32
+  },
+  {
+    "cpt": "99232",
+    "description": "Subsequent Hospital Care, Moderate Complexity",
+    "category": "Hospital Care",
+    "medicare_rate": 70.48,
+    "non_facility_rate": null,
+    "facility_rate": 70.48
+  },
+  {
+    "cpt": "99233",
+    "description": "Subsequent Hospital Care, High Complexity",
+    "category": "Hospital Care",
+    "medicare_rate": 106.88,
+    "non_facility_rate": null,
+    "facility_rate": 106.88
+  },
+  {
+    "cpt": "99238",
+    "description": "Hospital Discharge, 30 Minutes or Less",
+    "category": "Hospital Care",
+    "medicare_rate": 74.82,
+    "non_facility_rate": null,
+    "facility_rate": 74.82
+  },
+  {
+    "cpt": "99239",
+    "description": "Hospital Discharge, More Than 30 Minutes",
+    "category": "Hospital Care",
+    "medicare_rate": 106.55,
+    "non_facility_rate": null,
+    "facility_rate": 106.55
+  },
+  {
+    "cpt": "99291",
+    "description": "Critical Care, First Hour (30-74 Minutes)",
+    "category": "Critical Care",
+    "medicare_rate": 308.96,
+    "non_facility_rate": 308.96,
+    "facility_rate": 199.07
+  },
+  {
+    "cpt": "90471",
+    "description": "Vaccine Administration, First Injection",
+    "category": "Vaccine",
+    "medicare_rate": 22.04,
+    "non_facility_rate": 22.04,
+    "facility_rate": null
+  },
+  {
+    "cpt": "71046",
+    "description": "Chest X-Ray, 2 Views",
+    "category": "Imaging",
+    "medicare_rate": 33.07,
+    "non_facility_rate": 33.07,
+    "facility_rate": null
+  },
+  {
+    "cpt": "73030",
+    "description": "Shoulder X-Ray, Minimum 2 Views",
+    "category": "Imaging",
+    "medicare_rate": 35.74,
+    "non_facility_rate": 35.74,
+    "facility_rate": null
+  },
+  {
+    "cpt": "73562",
+    "description": "Knee X-Ray, 3 Views",
+    "category": "Imaging",
+    "medicare_rate": 42.42,
+    "non_facility_rate": 42.42,
+    "facility_rate": null
+  },
+  {
+    "cpt": "73100",
+    "description": "Wrist X-Ray, 2 Views",
+    "category": "Imaging",
+    "medicare_rate": 34.4,
+    "non_facility_rate": 34.4,
+    "facility_rate": null
+  },
+  {
+    "cpt": "73630",
+    "description": "Foot X-Ray, 3 or More Views",
+    "category": "Imaging",
+    "medicare_rate": 34.07,
+    "non_facility_rate": 34.07,
+    "facility_rate": null
+  },
+  {
+    "cpt": "70450",
+    "description": "CT Scan - Head/Brain without Contrast",
+    "category": "Imaging",
+    "medicare_rate": 106.55,
+    "non_facility_rate": 106.55,
+    "facility_rate": null
+  },
+  {
+    "cpt": "70553",
+    "description": "MRI Brain with and without Contrast",
+    "category": "Imaging",
+    "medicare_rate": 316.97,
+    "non_facility_rate": 316.97,
+    "facility_rate": null
+  },
+  {
+    "cpt": "71250",
+    "description": "CT Scan - Chest without Contrast",
+    "category": "Imaging",
+    "medicare_rate": 132.6,
+    "non_facility_rate": 132.6,
+    "facility_rate": null
+  },
+  {
+    "cpt": "74177",
+    "description": "CT Scan - Abdomen and Pelvis with Contrast",
+    "category": "Imaging",
+    "medicare_rate": 300.27,
+    "non_facility_rate": 300.27,
+    "facility_rate": null
+  },
+  {
+    "cpt": "74178",
+    "description": "CT Scan - Abdomen and Pelvis, without then with Contrast",
+    "category": "Imaging",
+    "medicare_rate": 338.02,
+    "non_facility_rate": 338.02,
+    "facility_rate": null
+  },
+  {
+    "cpt": "72141",
+    "description": "MRI Cervical Spine without Contrast",
+    "category": "Imaging",
+    "medicare_rate": 190.72,
+    "non_facility_rate": 190.72,
+    "facility_rate": null
+  },
+  {
+    "cpt": "72148",
+    "description": "MRI Lumbar Spine without Contrast",
+    "category": "Imaging",
+    "medicare_rate": 191.72,
+    "non_facility_rate": 191.72,
+    "facility_rate": null
+  },
+  {
+    "cpt": "73221",
+    "description": "MRI Shoulder/Upper Extremity Joint without Contrast",
+    "category": "Imaging",
+    "medicare_rate": 205.08,
+    "non_facility_rate": 205.08,
+    "facility_rate": null
+  },
+  {
+    "cpt": "73721",
+    "description": "MRI Knee/Lower Extremity Joint without Contrast",
+    "category": "Imaging",
+    "medicare_rate": 204.41,
+    "non_facility_rate": 204.41,
+    "facility_rate": null
+  },
+  {
+    "cpt": "76700",
+    "description": "Ultrasound Abdomen Complete",
+    "category": "Imaging",
+    "medicare_rate": 114.23,
+    "non_facility_rate": 114.23,
+    "facility_rate": null
+  },
+  {
+    "cpt": "93306",
+    "description": "Echocardiogram with Doppler (Complete)",
+    "category": "Cardiology",
+    "medicare_rate": 196.73,
+    "non_facility_rate": 196.73,
+    "facility_rate": null
+  },
+  {
+    "cpt": "93000",
+    "description": "Electrocardiogram (EKG/ECG), Routine",
+    "category": "Cardiology",
+    "medicare_rate": 15.36,
+    "non_facility_rate": 15.36,
+    "facility_rate": null
+  },
+  {
+    "cpt": "93016",
+    "description": "Stress Test, Physician Supervision Only",
+    "category": "Cardiology",
+    "medicare_rate": 20.71,
+    "non_facility_rate": 20.71,
+    "facility_rate": 20.71
+  },
+  {
+    "cpt": "93458",
+    "description": "Left Heart Catheterization with Coronary Angiography",
+    "category": "Cardiology",
+    "medicare_rate": 1010.04,
+    "non_facility_rate": 1010.04,
+    "facility_rate": null
+  },
+  {
+    "cpt": "90791",
+    "description": "Psychiatric Diagnostic Evaluation",
+    "category": "Mental Health",
+    "medicare_rate": 173.35,
+    "non_facility_rate": 173.35,
+    "facility_rate": 137.28
+  },
+  {
+    "cpt": "90832",
+    "description": "Psychotherapy, 30 Minutes",
+    "category": "Mental Health",
+    "medicare_rate": 85.84,
+    "non_facility_rate": 85.84,
+    "facility_rate": 69.47
+  },
+  {
+    "cpt": "90834",
+    "description": "Psychotherapy, 45 Minutes",
+    "category": "Mental Health",
+    "medicare_rate": 113.9,
+    "non_facility_rate": 113.9,
+    "facility_rate": 91.85
+  },
+  {
+    "cpt": "90837",
+    "description": "Psychotherapy, 60 Minutes",
+    "category": "Mental Health",
+    "medicare_rate": 167,
+    "non_facility_rate": 167,
+    "facility_rate": 135.27
+  },
+  {
+    "cpt": "90853",
+    "description": "Group Psychotherapy",
+    "category": "Mental Health",
+    "medicare_rate": 30.39,
+    "non_facility_rate": 30.39,
+    "facility_rate": 24.38
+  },
+  {
+    "cpt": "97110",
+    "description": "Physical Therapy - Therapeutic Exercise",
+    "category": "Physical Therapy",
+    "medicare_rate": 29.06,
+    "non_facility_rate": 29.06,
+    "facility_rate": null
+  },
+  {
+    "cpt": "97140",
+    "description": "Physical Therapy - Manual Therapy",
+    "category": "Physical Therapy",
+    "medicare_rate": 27.72,
+    "non_facility_rate": 27.72,
+    "facility_rate": null
+  },
+  {
+    "cpt": "97530",
+    "description": "Physical Therapy - Therapeutic Activities",
+    "category": "Physical Therapy",
+    "medicare_rate": 35.07,
+    "non_facility_rate": 35.07,
+    "facility_rate": null
+  },
+  {
+    "cpt": "10060",
+    "description": "Incision and Drainage of Abscess, Simple",
+    "category": "Minor Procedure",
+    "medicare_rate": 128.59,
+    "non_facility_rate": 128.59,
+    "facility_rate": 100.54
+  },
+  {
+    "cpt": "12001",
+    "description": "Simple Wound Repair (scalp, neck, trunk, arms or legs), 2.5 cm or Less",
+    "category": "Minor Procedure",
+    "medicare_rate": 113.9,
+    "non_facility_rate": 113.9,
+    "facility_rate": 44.09
+  },
+  {
+    "cpt": "12002",
+    "description": "Simple Wound Repair (scalp, neck, trunk, arms or legs), 2.6-7.5 cm",
+    "category": "Minor Procedure",
+    "medicare_rate": 139.28,
+    "non_facility_rate": 139.28,
+    "facility_rate": 57.45
+  },
+  {
+    "cpt": "43239",
+    "description": "Upper GI Endoscopy with Biopsy",
+    "category": "Procedure",
+    "medicare_rate": 418.85,
+    "non_facility_rate": 418.85,
+    "facility_rate": 123.58
+  },
+  {
+    "cpt": "45378",
+    "description": "Diagnostic Colonoscopy",
+    "category": "Procedure",
+    "medicare_rate": 378.1,
+    "non_facility_rate": 378.1,
+    "facility_rate": 164.67
+  },
+  {
+    "cpt": "45380",
+    "description": "Colonoscopy with Biopsy",
+    "category": "Procedure",
+    "medicare_rate": 479.97,
+    "non_facility_rate": 479.97,
+    "facility_rate": 177.69
+  },
+  {
+    "cpt": "45385",
+    "description": "Colonoscopy with Polypectomy",
+    "category": "Procedure",
+    "medicare_rate": 500.01,
+    "non_facility_rate": 500.01,
+    "facility_rate": 223.45
+  },
+  {
+    "cpt": "47562",
+    "description": "Laparoscopic Cholecystectomy (Gallbladder Removal)",
+    "category": "Surgery",
+    "medicare_rate": 631.95,
+    "non_facility_rate": null,
+    "facility_rate": 631.95
+  },
+  {
+    "cpt": "27447",
+    "description": "Total Knee Replacement (Arthroplasty)",
+    "category": "Surgery",
+    "medicare_rate": 1159.35,
+    "non_facility_rate": null,
+    "facility_rate": 1159.35
+  },
+  {
+    "cpt": "27130",
+    "description": "Total Hip Replacement (Arthroplasty)",
+    "category": "Surgery",
+    "medicare_rate": 1162.02,
+    "non_facility_rate": null,
+    "facility_rate": 1162.02
+  },
+  {
+    "cpt": "29881",
+    "description": "Knee Arthroscopy with Meniscectomy",
+    "category": "Surgery",
+    "medicare_rate": 515.71,
+    "non_facility_rate": null,
+    "facility_rate": 515.71
+  }
 ]
